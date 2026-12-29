@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PX-S1100 鋼琴大字手冊</title>
+<meta name="claude:search" content="卡西歐 Casio PX-S1100 紅色數碼鋼琴的繁體中文大字使用手冊，為長者而設。讀者從目錄選擇章節，按步驟學習開機、選音色、節拍器、播放內置樂曲、錄音、耳機及藍牙。版面為白底黑字配鋼琴紅，附琴鍵圖示及可調字體大小。又稱電子琴說明書、長者版用戶指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面構思：一欄大字，每次只顯示一個章節；鋼琴紅作重點色，黑色面板樣式代表琴上的按鈕 */
+:root{
+  color-scheme: light;
+  --paper:#f7f5f3;
+  --card:#ffffff;
+  --ink:#1b1818;
+  --ink-soft:#4a4443;
+  --line:#d8d0cd;
+  --red:#b0122a;
+  --red-deep:#860d20;
+  --red-tint:#fbeaec;
+  --panel:#1a1616;
+  --warn-bg:#fff4d6;
+  --warn-line:#b57600;
+  --font-body:"Noto Sans TC","PingFang HK","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+  --font-display:"Noto Sans TC","PingFang HK","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:20px;-webkit-text-size-adjust:100%}
+html[data-size="l"]{font-size:23px}
+html[data-size="xl"]{font-size:26px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-weight:500;line-height:1.75}
+a{color:var(--red-deep)}
+:focus-visible{outline:4px solid #1d5fd1;outline-offset:3px;border-radius:6px}
+
+.topbar{position:sticky;top:0;z-index:5;background:var(--panel);color:#fff;border-bottom:6px solid var(--red)}
+.topbar-in{max-width:46rem;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.brand{font-family:var(--font-display);font-weight:900;font-size:1.05rem;color:#fff;text-decoration:none;line-height:1.3}
+.sizer{display:flex;align-items:center;gap:.35rem;font-size:.8rem}
+.sizer button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:0 .7rem;border-radius:8px;border:2px solid #7a6f6d;background:transparent;color:#fff;cursor:pointer}
+.sizer button[aria-pressed="true"]{background:#fff;color:var(--panel);border-color:#fff}
+
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+section[data-route]{display:none}
+section[data-route].on{display:block}
+
+h1{font-family:var(--font-display);font-weight:900;font-size:1.9rem;line-height:1.3;margin:.4rem 0 .6rem;text-wrap:balance}
+h2{font-family:var(--font-display);font-weight:900;font-size:1.35rem;line-height:1.35;margin:2.2rem 0 .7rem;padding-left:.7rem;border-left:8px solid var(--red);text-wrap:balance}
+h3{font-size:1.1rem;font-weight:900;margin:1.4rem 0 .4rem}
+p{margin:.6rem 0}
+.lead{font-size:1.1rem;color:var(--ink-soft)}
+.chapter-no{display:inline-block;font-weight:900;color:var(--red);font-size:1rem;letter-spacing:.05em}
+
+/* 目錄 */
+.toc{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.8rem}
+.toc a{display:flex;gap:.9rem;align-items:center;min-height:5rem;padding:.8rem 1rem;background:var(--card);border:2px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.toc a:hover{border-color:var(--red)}
+.toc .n{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:1.25rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.toc b{display:block;font-size:1.15rem;font-weight:900;line-height:1.35}
+.toc small{display:block;font-size:.85rem;color:var(--ink-soft);line-height:1.4}
+
+.quick{background:var(--card);border:2px solid var(--red);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+.quick h2{margin-top:0;border:0;padding:0}
+
+/* 返回及下一章 */
+.back{display:inline-flex;align-items:center;min-height:52px;padding:0 1.1rem;border-radius:12px;background:var(--card);border:2px solid var(--ink);color:var(--ink);font-weight:900;text-decoration:none}
+.navrow{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.5rem;padding-top:1.2rem;border-top:2px solid var(--line)}
+.next{display:inline-flex;align-items:center;min-height:52px;padding:0 1.1rem;border-radius:12px;background:var(--red);color:#fff;font-weight:900;text-decoration:none}
+
+/* 步驟 */
+ol.steps{list-style:none;margin:.8rem 0;padding:0;counter-reset:s;display:grid;gap:.7rem}
+ol.steps>li{counter-increment:s;position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.8rem 1rem .8rem 4rem;min-height:3.6rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:.8rem;top:.75rem;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;font-size:1.2rem;display:grid;place-items:center}
+ol.steps>li>p:first-child{margin-top:.15rem}
+ol.steps>li>p:last-child{margin-bottom:.15rem}
+ul.plain{margin:.5rem 0;padding-left:1.3rem}
+ul.plain li{margin:.35rem 0}
+
+/* 琴上按鈕的樣式 */
+.btn{display:inline-block;background:var(--panel);color:#fff;font-weight:700;font-size:.85em;letter-spacing:.03em;padding:.1em .6em;border-radius:8px;white-space:nowrap;box-shadow:inset 0 -3px 0 var(--red)}
+.hold{font-weight:900;color:var(--red-deep)}
+
+.tip,.warn{border-radius:12px;padding:.7rem 1rem;margin:1rem 0;border-left:8px solid}
+.tip{background:var(--red-tint);border-color:var(--red)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.tip b:first-child,.warn b:first-child{display:block}
+
+/* 面板圖 */
+.scroll{overflow-x:auto;margin:1rem 0;border-radius:14px}
+.piano{min-width:40rem;background:var(--red);border-radius:14px;padding:.5rem .5rem 0}
+.piano .strip{background:var(--panel);border-radius:10px;padding:1.1rem .8rem .7rem;display:flex;align-items:flex-end;gap:.7rem;color:#fff}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.6rem;font-weight:700;line-height:1.2;text-align:center}
+.ctl i{font-style:normal;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;color:var(--panel);font-weight:900;font-size:.8rem;display:grid;place-items:center}
+.ctl .pw{width:2rem;height:2rem;border-radius:50%;border:3px solid #fff}
+.ctl .knob{width:3rem;height:3rem;border-radius:50%;background:#3a3333;border:3px solid #8a7f7d;position:relative}
+.ctl .knob::after{content:"";position:absolute;left:50%;top:4px;width:4px;height:12px;margin-left:-2px;background:#fff;border-radius:2px}
+.ctl .tb{min-width:4.2rem;padding:.45rem .3rem;border:2px solid #fff;border-radius:6px}
+.gap{flex:1}
+.piano .keys{height:2.6rem;margin-top:.5rem;border-radius:0 0 4px 4px;background:repeating-linear-gradient(90deg,#fff 0 1.05rem,#9a9090 1.05rem 1.12rem)}
+dl.legend{display:grid;grid-template-columns:auto 1fr;gap:.5rem .8rem;margin:1rem 0;align-items:start}
+dl.legend dt{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
+dl.legend dd{margin:0;padding-top:.15rem}
+
+/* 琴鍵圖 */
+.kb{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.8rem;margin:.8rem 0}
+.kb svg{display:block;width:100%;height:auto}
+.kb .cap{font-size:.85rem;color:var(--ink-soft);margin:0 0 .4rem;font-weight:700}
+.kb .edge{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--ink-soft);margin-top:.3rem}
+.kb .where{margin:.5rem 0 0;font-weight:700}
+.kb .where b{color:var(--red-deep)}
+
+/* 表格式清單 */
+.rows{list-style:none;margin:.6rem 0;padding:0;border:2px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.rows li{display:flex;gap:.9rem;align-items:center;padding:.55rem .9rem;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows .n{flex:none;min-width:2.6rem;height:2.6rem;padding:0 .3rem;border-radius:10px;background:var(--red);color:#fff;font-weight:900;font-size:1.15rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.rows b{display:block;line-height:1.4}
+.rows small{display:block;color:var(--ink-soft);font-size:.8rem;line-height:1.4}
+.grp{font-weight:900;margin:1.4rem 0 .3rem;font-size:1.05rem}
+
+/* 常見問題 */
+.qa{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;margin:.8rem 0}
+.qa h3{margin:0 0 .3rem;color:var(--red-deep)}
+.qa p{margin:.35rem 0}
+
+footer{max-width:46rem;margin:0 auto;padding:0 1rem 3rem;font-size:.8rem;color:var(--ink-soft)}
+@media (max-width:420px){ol.steps>li{padding-left:3.5rem}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home">PX-S1100 鋼琴大字手冊</a>
+    <div class="sizer" role="group" aria-label="字體大小">
+      <span>字體</span>
+      <button type="button" id="size-m" data-size="m" aria-pressed="true">標準</button>
+      <button type="button" id="size-l" data-size="l" aria-pressed="false">大</button>
+      <button type="button" id="size-xl" data-size="xl" aria-pressed="false">特大</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 目錄 ============ -->
+<section data-route="home">
+  <h1>卡西歐 PX-S1100 數碼鋼琴使用手冊</h1>
+  <p class="lead">這本手冊用大字和簡單步驟，教您使用家中的紅色鋼琴。想學哪一樣，就按下面哪一格。</p>
+
+  <div class="quick">
+    <h2>只想馬上彈琴？記住三步</h2>
+    <ol class="steps">
+      <li><p>按一下琴面最左邊的 <span class="btn">電源</span> 圓形按鈕，等一排燈全部亮起。</p></li>
+      <li><p>轉動旁邊的大圓旋鈕調校音量，然後開始彈奏。</p></li>
+      <li><p>彈完後，<span class="hold">按住</span> <span class="btn">電源</span> 不放，直至所有燈熄滅才鬆手。</p></li>
+    </ol>
+  </div>
+
+  <ul class="toc">
+    <li><a href="#parts"><span class="n">1</span><span><b>認識鋼琴</b><small>每個按鈕和插孔的名稱</small></span></a></li>
+    <li><a href="#power"><span class="n">2</span><span><b>開機、關機、音量</b><small>包括自動關機</small></span></a></li>
+    <li><a href="#tones"><span class="n">3</span><span><b>轉換音色</b><small>鋼琴、風琴、弦樂等 18 種</small></span></a></li>
+    <li><a href="#metronome"><span class="n">4</span><span><b>節拍器</b><small>嘀嗒聲幫您數拍子</small></span></a></li>
+    <li><a href="#songs"><span class="n">5</span><span><b>聽內置樂曲</b><small>60 首古典名曲</small></span></a></li>
+    <li><a href="#record"><span class="n">6</span><span><b>錄下自己的彈奏</b><small>錄音及重播</small></span></a></li>
+    <li><a href="#phones"><span class="n">7</span><span><b>耳機與踏板</b><small>夜晚練琴不打擾別人</small></span></a></li>
+    <li><a href="#bluetooth"><span class="n">8</span><span><b>用鋼琴播放手機音樂</b><small>藍牙連接</small></span></a></li>
+    <li><a href="#ipad"><span class="n">9</span><span><b>用 iPad 遙控鋼琴</b><small>在大畫面上選音色和樂曲</small></span></a></li>
+    <li><a href="#more"><span class="n">10</span><span><b>其他實用設定</b><small>琴鍵輕重、移調、二人合奏</small></span></a></li>
+    <li><a href="#help"><span class="n">11</span><span><b>遇到問題怎麼辦</b><small>沒有聲音、按鈕沒反應</small></span></a></li>
+    <li><a href="#care"><span class="n">12</span><span><b>安全與保養</b><small>電源、清潔、存放</small></span></a></li>
+  </ul>
+</section>
+
+<!-- ============ 1 認識鋼琴 ============ -->
+<section data-route="parts">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 1 章</p>
+  <h1>認識鋼琴</h1>
+  <p class="lead">所有按鈕都在琴面左邊的黑色面板上，由左至右排成一行。</p>
+
+  <div class="scroll" role="img" aria-label="鋼琴面板示意圖：由左至右為電源按鈕、音量旋鈕、FUNCTION、SOUND MODE、METRONOME、播放停止、錄音、GRAND PIANO">
+    <div class="piano">
+      <div class="strip">
+        <div class="ctl"><i>1</i><span class="pw"></span>電源</div>
+        <div class="ctl"><i>2</i><span class="knob"></span>音量</div>
+        <div class="ctl"><i>3</i><span class="tb">FUNCTION</span></div>
+        <div class="ctl"><i>4</i><span class="tb">SOUND<br>MODE</span></div>
+        <div class="ctl"><i>5</i><span class="tb">METRO-<br>NOME</span></div>
+        <div class="ctl"><i>6</i><span class="tb">▶/■</span></div>
+        <div class="ctl"><i>7</i><span class="tb">●</span></div>
+        <div class="ctl"><i>8</i><span class="tb">GRAND<br>PIANO</span></div>
+        <div class="gap"></div>
+      </div>
+      <div class="keys"></div>
+    </div>
+  </div>
+
+  <dl class="legend">
+    <dt>1</dt><dd><b>電源按鈕</b>：開機和關機。</dd>
+    <dt>2</dt><dd><b>音量旋鈕</b>：轉動來調校聲音大小。</dd>
+    <dt>3</dt><dd><span class="btn">FUNCTION</span> <b>功能</b>：按住它再按琴鍵，可更改各種設定。</dd>
+    <dt>4</dt><dd><span class="btn">SOUND MODE</span> <b>音效</b>：令琴聲像在音樂廳裏演奏。</dd>
+    <dt>5</dt><dd><span class="btn">METRONOME</span> <b>節拍器</b>：開啟或關閉嘀嗒拍子聲。</dd>
+    <dt>6</dt><dd><span class="btn">▶/■</span> <b>播放／停止</b>：播放內置樂曲或自己的錄音。</dd>
+    <dt>7</dt><dd><span class="btn">● 錄音</span>：錄下自己的彈奏。</dd>
+    <dt>8</dt><dd><span class="btn">GRAND PIANO</span> <b>大鋼琴</b>：按一下，立即變回標準鋼琴聲。</dd>
+  </dl>
+
+  <div class="tip"><b>第 3 至 8 號是「輕觸按鈕」</b>它們沒有凸起的按鍵，只是發光的字。請用<b>乾爽的指頭</b>穩穩地點一下；戴手套、用指甲或筆尖去按，都不會有反應。</div>
+
+  <h2>插孔在哪裏</h2>
+  <ul class="plain">
+    <li><b>耳機插孔（PHONES）</b>：在琴身<b>正面左邊</b>，共有兩個，可以兩個人一起聽。</li>
+    <li><b>電源插孔（DC 12V）</b>：在琴身背面，插上隨琴附送的火牛（變壓器）。</li>
+    <li><b>踏板插孔（DAMPER PEDAL）</b>：在琴身背面，插上隨琴附送的腳踏。</li>
+    <li><b>USB 插孔</b>：在琴身背面，用來插上藍牙接收器（見第 8、9 章）。</li>
+  </ul>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#power">下一章：開機、關機、音量 →</a></div>
+</section>
+
+<!-- ============ 2 開關機 ============ -->
+<section data-route="power">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 2 章</p>
+  <h1>開機、關機、音量</h1>
+
+  <h2>開機</h2>
+  <ol class="steps">
+    <li><p>確認火牛（變壓器）已插好：一端插入琴背的 <b>DC 12V</b> 插孔，另一端插入牆上的插座。</p></li>
+    <li><p>先把 <b>音量旋鈕</b> 轉到最小聲。</p></li>
+    <li><p>按一下 <span class="btn">電源</span> 按鈕。如果沒有反應，再稍為用力按一次。</p></li>
+    <li><p>面板上的燈會由左至右逐一亮起。<b>等所有燈都亮了</b>，就可以開始彈奏。</p></li>
+  </ol>
+  <div class="warn"><b>燈未全部亮起之前，請不要踩踏板。</b></div>
+
+  <h2>調校音量</h2>
+  <p>慢慢轉動 <b>音量旋鈕</b>：向一邊轉是大聲，向另一邊轉是細聲。一邊彈一邊轉，調到自己聽得舒服為止。</p>
+
+  <h2>關機</h2>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">電源</span> 按鈕不放。</p></li>
+    <li><p>看見面板上所有燈熄滅，才鬆開手指。</p></li>
+  </ol>
+  <div class="tip"><b>關機後一切回復原狀</b>關機再開機，音色和大部分設定都會變回最初的樣子。所以如果按錯了甚麼，不用擔心，關機再開機便可以。</div>
+
+  <h2>鋼琴會自己關機嗎？</h2>
+  <ul class="plain">
+    <li>大約 <b>6 分鐘</b>沒有彈奏，面板的燈會輪流閃動。這只是提醒您「電源仍然開着」，並不是壞了。碰一下任何按鈕或彈一個音，燈就會回復正常。</li>
+    <li>大約 <b>4 小時</b>沒有任何操作，鋼琴會自動關機以節省電力。再按 <span class="btn">電源</span> 便可重新開機。</li>
+  </ul>
+
+  <h2>用電池（沒有插座時）</h2>
+  <p>鋼琴底部有電池蓋，可放入 <b>6 粒 AA 鹼性電池</b>，大約可用 4 小時。平日在家，建議一直使用火牛。</p>
+  <ul class="plain">
+    <li>放電池之前必須先關機。把琴反轉時要小心，不要夾到手指，也不要壓到音量旋鈕。</li>
+    <li>用電池時，約 6 分鐘沒有操作就會自動關機。</li>
+    <li>如果除了 <span class="btn">FUNCTION</span> 之外的燈全部一起閃動，表示電池快用完，請更換新電池。</li>
+  </ul>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#tones">下一章：轉換音色 →</a></div>
+</section>
+
+<!-- ============ 3 音色 ============ -->
+<section data-route="tones">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 3 章</p>
+  <h1>轉換音色</h1>
+  <p class="lead">這部琴除了鋼琴聲，還可以發出電鋼琴、風琴、弦樂等聲音，合共 18 種。</p>
+
+  <h2>變回標準鋼琴聲</h2>
+  <p>無論之前選了甚麼音色，只要點一下 <span class="btn">GRAND PIANO</span>，就會立即變回「音樂會大鋼琴」。開機時預設也是這個音色。</p>
+
+  <h2>選擇其他音色</h2>
+  <ol class="steps">
+    <li><p>用左手<span class="hold">按住</span> <span class="btn">GRAND PIANO</span> 不放。</p></li>
+    <li><p>在鍵盤<b>最左邊</b>，按下面圖中其中一個有編號的琴鍵。琴會用新音色響一聲，讓您知道已經選好。</p></li>
+    <li><p>鬆開 <span class="btn">GRAND PIANO</span>，就可以用新音色彈奏。</p></li>
+  </ol>
+
+  <div class="kb" data-range="A0-D2" data-pad="A0:1,Bb0:2,B0:3,C1:4,C#1:5,D1:6,Eb1:7,E1:8,F1:9,F#1:10,G1:11,Ab1:12,A1:13,Bb1:14,B1:15,C2:16,C#2:17" data-cap="鍵盤最左邊的琴鍵，數字是下表的音色編號"></div>
+
+  <ul class="rows" id="tone-list"></ul>
+
+  <div class="tip"><b>小提示</b>可以請家人在最常用的幾個琴鍵上方貼上小標籤，例如「弦樂」「風琴」，以後一看就知道。</div>
+
+  <h2>兩種聲音疊在一起（例如鋼琴加弦樂）</h2>
+  <ol class="steps">
+    <li><p>先照上面的方法選好第一種音色。</p></li>
+    <li><p><span class="hold">按住</span> <span class="btn">GRAND PIANO</span> 不放，按一下<b>中央 C</b>（見下圖）。</p></li>
+    <li><p>手仍然按住 <span class="btn">GRAND PIANO</span>，再在鍵盤最左邊按第二種音色的琴鍵。</p></li>
+    <li><p>鬆開 <span class="btn">GRAND PIANO</span>。現在每彈一個音，兩種聲音會一起響。</p></li>
+  </ol>
+  <div class="kb" data-keys="C4:C" data-cap="中央 C 的位置"></div>
+  <p>想取消，點一下 <span class="btn">GRAND PIANO</span> 便會變回單一鋼琴聲。</p>
+
+  <h2>左手低音大提琴，右手鋼琴</h2>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">GRAND PIANO</span> 不放，按下圖標示的琴鍵。</p></li>
+    <li><p>鬆開 <span class="btn">GRAND PIANO</span>。鍵盤左邊會變成低音（BASS），右邊保持原來的音色。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-D2" data-keys="D2:低音" data-cap="開啟低音的琴鍵"></div>
+  <p>想取消，同樣點一下 <span class="btn">GRAND PIANO</span>。</p>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#metronome">下一章：節拍器 →</a></div>
+</section>
+
+<!-- ============ 4 節拍器 ============ -->
+<section data-route="metronome">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 4 章</p>
+  <h1>節拍器</h1>
+  <p class="lead">節拍器會發出穩定的嘀嗒聲，幫您保持速度。</p>
+
+  <h2>開啟和關閉</h2>
+  <ol class="steps">
+    <li><p>點一下 <span class="btn">METRONOME</span>，嘀嗒聲開始。<span class="btn">▶/■</span> 上方的小燈會跟着拍子閃動。</p></li>
+    <li><p>再點一下 <span class="btn">METRONOME</span>，嘀嗒聲停止。</p></li>
+  </ol>
+
+  <h2>改變速度（快慢）</h2>
+  <p>速度用數字表示，即每分鐘多少拍，可由 20 至 255。數字越大越快。慢歌大約 60，中等速度大約 100，快歌大約 140。</p>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">METRONOME</span> 不放。</p></li>
+    <li><p>在鍵盤最左邊，照下圖的數字鍵，<b>順序按三個數字</b>。不足三位數時，前面要先按 0。</p></li>
+    <li><p>按完第三個數字會聽到一下提示聲。鬆開 <span class="btn">METRONOME</span>。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-A1" data-pad="B0:0,C1:1,C#1:2,D1:3,Eb1:4,E1:5,F1:6,F#1:7,G1:8,Ab1:9" data-cap="按住 METRONOME 時，這些琴鍵代表數字 0 至 9"></div>
+  <ul class="rows">
+    <li><span class="n">60</span><span><b>慢速</b><small>順序按 0 → 6 → 0</small></span></li>
+    <li><span class="n">80</span><span><b>稍慢</b><small>順序按 0 → 8 → 0</small></span></li>
+    <li><span class="n">100</span><span><b>中速</b><small>順序按 1 → 0 → 0</small></span></li>
+    <li><span class="n">120</span><span><b>稍快</b><small>順序按 1 → 2 → 0</small></span></li>
+  </ul>
+  <p>想微調，可以<span class="hold">按住</span> <span class="btn">METRONOME</span>，再按最左邊的白鍵或它旁邊的黑鍵：一個是加快一格，另一個是減慢一格。</p>
+
+  <h2>第一拍加上鈴聲（方便數拍）</h2>
+  <p><span class="hold">按住</span> <span class="btn">METRONOME</span>，按下圖其中一個琴鍵，然後鬆手。例如選「3」，就是每三拍響一下鈴聲，適合圓舞曲；選「4」適合大部分歌曲。</p>
+  <div class="kb" data-range="B1-C3" data-pad="C2:無,D2:2,Eb2:3,E2:4" data-cap="拍子設定：無 = 全部嘀嗒聲，沒有鈴聲"></div>
+
+  <h2>節拍器太大聲或太細聲</h2>
+  <p><span class="hold">按住</span> <span class="btn">METRONOME</span>，按下圖的琴鍵。每按一下，聲音調低或調高一級。</p>
+  <div class="kb" data-range="A0-D2" data-keys="Bb1:細,B1:大" data-cap="節拍器音量：細 = 細聲一點，大 = 大聲一點"></div>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#songs">下一章：聽內置樂曲 →</a></div>
+</section>
+
+<!-- ============ 5 樂曲 ============ -->
+<section data-route="songs">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 5 章</p>
+  <h1>聽內置樂曲</h1>
+  <p class="lead">鋼琴裏面存有 60 首古典名曲，可以當作音樂盒欣賞，也可以跟着練習。</p>
+
+  <h2>隨意聽：連續播放</h2>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">FUNCTION</span> 不放。</p></li>
+    <li><p>點一下 <span class="btn">SOUND MODE</span>，然後鬆開兩隻手指。鋼琴會先播一首示範曲，之後一首接一首播放內置樂曲。</p></li>
+    <li><p>想停止，點一下 <span class="btn">▶/■</span>。</p></li>
+  </ol>
+
+  <h2>選一首想聽的樂曲</h2>
+  <ol class="steps">
+    <li><p>在下面的曲目表找出樂曲的<b>編號</b>。</p></li>
+    <li><p><span class="hold">按住</span> <span class="btn">▶/■</span> 不放。</p></li>
+    <li><p>在鍵盤最左邊，照下圖的數字鍵，<b>順序按兩個數字</b>。例如第 30 首按 3 → 0；第 7 首按 0 → 7。</p></li>
+    <li><p>鬆開 <span class="btn">▶/■</span>，再點一下 <span class="btn">▶/■</span>，樂曲開始播放。</p></li>
+    <li><p>樂曲播完會自動停止。中途想停，點一下 <span class="btn">▶/■</span>。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-A1" data-pad="C1:0,C#1:1,D1:2,Eb1:3,E1:4,F1:5,F#1:6,G1:7,Ab1:8,A1:9" data-cap="按住 ▶/■ 時，這些琴鍵代表數字 0 至 9"></div>
+  <div class="warn"><b>留意</b>選樂曲和調節拍器速度用的數字鍵，位置相差一個琴鍵。請以每一章的圖為準。</div>
+
+  <h2>下一首、上一首</h2>
+  <p><span class="hold">按住</span> <span class="btn">▶/■</span>，按下圖的琴鍵，然後鬆手。</p>
+  <div class="kb" data-range="A0-A1" data-keys="Bb0:上,B0:下" data-cap="上 = 上一首，下 = 下一首"></div>
+
+  <h2>只聽一隻手，另一隻手自己彈</h2>
+  <ol class="steps">
+    <li><p>先選好樂曲。</p></li>
+    <li><p><span class="hold">按住</span> <span class="btn">▶/■</span>，按<b>最左邊的白鍵</b>。每按一下，<span class="btn">● 錄音</span> 上方的 L、R 小燈會轉換一次。</p></li>
+    <li><p>只有 <b>L</b> 亮：鋼琴只彈左手部分，右手由您彈。只有 <b>R</b> 亮：鋼琴只彈右手部分，左手由您彈。兩個都亮：鋼琴彈雙手。</p></li>
+    <li><p>鬆開後點一下 <span class="btn">▶/■</span> 開始。</p></li>
+  </ol>
+
+  <h2>曲目表</h2>
+  <div id="song-list"></div>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#record">下一章：錄下自己的彈奏 →</a></div>
+</section>
+
+<!-- ============ 6 錄音 ============ -->
+<section data-route="record">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 6 章</p>
+  <h1>錄下自己的彈奏</h1>
+  <p class="lead">鋼琴可以記住您彈的一首樂曲，之後重播給自己或家人聽。</p>
+
+  <h2>錄音</h2>
+  <ol class="steps">
+    <li><p>看看 <span class="btn">● 錄音</span> 的燈是白色，然後點它一下。它會變成<b>紅色並閃動</b>，表示準備好了。</p></li>
+    <li><p>開始彈奏。一彈第一個音，錄音就自動開始，紅燈會由閃動變成長亮。</p></li>
+    <li><p>彈完後，點一下 <span class="btn">● 錄音</span>。燈變回白色，錄音完成。</p></li>
+  </ol>
+
+  <h2>重播</h2>
+  <p>點一下 <span class="btn">▶/■</span>，就會播放剛才的錄音。再點一下可以中途停止。</p>
+
+  <div class="warn"><b>鋼琴只能保存一段錄音</b>每次重新錄音，舊的錄音就會被新的取代。關機後錄音仍然保留。</div>
+
+  <h2>彈錯了，想重新來過</h2>
+  <p>錄音期間，<span class="hold">按住</span> <span class="btn">● 錄音</span> 直至它再次閃動，剛才彈的會被清除，然後可以由頭再彈。</p>
+
+  <h2>點了錄音但不想錄</h2>
+  <p>紅燈閃動而尚未開始彈的時候，再點一下 <span class="btn">● 錄音</span>，燈變回白色，就已經取消。</p>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#phones">下一章：耳機與踏板 →</a></div>
+</section>
+
+<!-- ============ 7 耳機踏板 ============ -->
+<section data-route="phones">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 7 章</p>
+  <h1>耳機與踏板</h1>
+
+  <h2>用耳機練琴</h2>
+  <p>插上耳機後，喇叭不會再發聲，只有戴耳機的人聽到，夜晚練琴也不會打擾家人和鄰居。</p>
+  <ol class="steps">
+    <li><p>先把 <b>音量旋鈕</b> 轉細。</p></li>
+    <li><p>把耳機插頭插入琴身<b>正面左邊</b>的 <b>PHONES</b> 插孔。插孔是細插頭（3.5 毫米），與一般手機耳機相同。</p></li>
+    <li><p>戴上耳機，一邊彈一邊慢慢把音量調到合適。</p></li>
+  </ol>
+  <div class="warn"><b>保護聽覺</b>不要長時間用耳機聽很大的聲音。</div>
+  <div class="tip"><b>拔了耳機仍然沒有聲音？</b>檢查插孔裏有沒有留下轉接頭。有任何東西插在 PHONES 插孔，喇叭都不會發聲。</div>
+  <p>鋼琴不附送耳機，使用家中一般的有線耳機便可。</p>
+
+  <h2>踏板（腳踏）</h2>
+  <p>隨琴附送一個腳踏（型號 SP-3）。踩下去的時候，彈出的音會延長，聲音更圓潤；放開腳，延音就停止。</p>
+  <ol class="steps">
+    <li><p>把腳踏的插頭插入琴身背面的 <b>DAMPER PEDAL</b> 插孔，要插到盡頭。</p></li>
+    <li><p>把腳踏放在地上右腳方便踩到的位置。</p></li>
+  </ol>
+  <p>如果踩腳踏沒有效果，多數是插頭鬆了，請重新插緊。</p>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#bluetooth">下一章：用鋼琴播放手機音樂 →</a></div>
+</section>
+
+<!-- ============ 8 藍牙 ============ -->
+<section data-route="bluetooth">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 8 章</p>
+  <h1>用鋼琴播放手機音樂</h1>
+  <p class="lead">透過藍牙，手機或平板電腦的音樂可以從鋼琴的喇叭播出來，您可以跟着音樂一起彈。第一次設定建議請家人幫忙。</p>
+
+  <h2>第一次連接（配對）</h2>
+  <ol class="steps">
+    <li><p>把鋼琴和手機的音量都先調細。</p></li>
+    <li><p>把隨琴附送的<b>藍牙接收器</b>（一個像 USB 手指的小配件，型號 WU-BT10）插入琴身背面的<b>長方形 USB 插孔</b>。</p></li>
+    <li><p>在手機的設定裏開啟藍牙。</p></li>
+    <li><p>在鋼琴上，<span class="hold">按住</span> <span class="btn">FUNCTION</span> 不放，按下圖標示的黑鍵。面板上的藍牙小燈開始閃動。鬆開 <span class="btn">FUNCTION</span>。</p></li>
+    <li><p>在手機的藍牙裝置清單中，選擇 <b>WU-BT10 AUDIO</b>。</p></li>
+    <li><p>藍牙小燈停止閃動，鋼琴響一下提示聲，表示連接成功。在手機播放音樂，聲音就會從鋼琴傳出。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-A1" data-keys="C#1:配對" data-cap="開始藍牙配對的琴鍵"></div>
+
+  <h2>以後再用</h2>
+  <p>接收器會記住您的手機。只要接收器插着、手機的藍牙開着，開機後便會自動連接，不用再配對。</p>
+
+  <div class="tip"><b>音量有兩處</b>手機的音量和鋼琴的音量旋鈕都會影響大小聲。如果音樂聽來沙啞破聲，請把手機音量調細一點。</div>
+  <div class="warn"><b>拔出接收器之前，請先關掉鋼琴。</b></div>
+
+  <h2>連接不上</h2>
+  <p>可以清除舊的配對紀錄，再由頭配對一次：</p>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">FUNCTION</span> 不放，先按下圖的「1」鍵，藍牙小燈會快速閃動。</p></li>
+    <li><p>手仍然按住，再按「2」鍵，然後鬆開 <span class="btn">FUNCTION</span>。</p></li>
+    <li><p>在手機的藍牙設定中，把 WU-BT10 AUDIO 的舊紀錄也刪除，然後重新配對。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-A1" data-keys="F1:1,C1:2" data-cap="清除配對紀錄：先按 1，再按 2"></div>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#ipad">下一章：用 iPad 遙控鋼琴 →</a></div>
+</section>
+
+<!-- ============ 9 iPad 遙控 ============ -->
+<section data-route="ipad">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 9 章</p>
+  <h1>用 iPad 遙控鋼琴</h1>
+  <p class="lead">在 iPad 裝上卡西歐的應用程式後，可以在大畫面上操作鋼琴，不用再「按住按鈕加琴鍵」。第一次設定建議請家人幫忙。</p>
+
+  <h2>需要準備的東西</h2>
+  <ul class="plain">
+    <li>一部 iPad（手機也可以）。</li>
+    <li>應用程式 <b>Casio Music Space</b>，在 App Store 免費下載。</li>
+    <li>隨琴附送的<b>藍牙接收器</b>（型號 WU-BT10），即第 8 章用的那一個。</li>
+  </ul>
+
+  <h2>用藍牙連接</h2>
+  <ol class="steps">
+    <li><p>把藍牙接收器插入琴身背面的<b>長方形 USB 插孔</b>，然後開啟鋼琴。</p></li>
+    <li><p>在 iPad 的設定裏開啟藍牙。</p></li>
+    <li><p>打開 <b>Casio Music Space</b>，在程式裏面的連接畫面選擇 <b>WU-BT10 MIDI</b>。</p></li>
+    <li><p>連接期間<b>不要碰鋼琴上的按鈕和琴鍵</b>，等 iPad 顯示已經連接。</p></li>
+    <li><p>連接後，在程式裏選「鋼琴遙控」（Piano Remote Controller），就可以在 iPad 上操作鋼琴。</p></li>
+  </ol>
+  <div class="warn"><b>名稱很相似，請看清楚</b>遙控要選 <b>WU-BT10 MIDI</b>，而且是在<b>程式裏面</b>選。第 8 章播放音樂用的是 <b>WU-BT10 AUDIO</b>，在 iPad 的藍牙設定裏選。兩者是不同的連接。</div>
+  <div class="tip"><b>每次使用都要重新連接</b>遙控的連接不會自動記住。每次開琴後，都要打開程式再選一次 WU-BT10 MIDI。</div>
+  <p>程式的畫面和按鈕名稱可能因版本不同而有分別，請以 iPad 上實際顯示的為準。</p>
+
+  <h2>改用 USB 線連接</h2>
+  <p>如果藍牙不穩定，可以用線連接，效果更可靠。</p>
+  <ol class="steps">
+    <li><p>準備一條不超過 2 米的 USB 線，一端配合您的 iPad，另一端是<b>方形</b>插頭（USB Type B，與打印機用的相同）。</p></li>
+    <li><p>把方形的一端插入琴身背面的<b>方形 USB 插孔</b>，另一端插入 iPad。</p></li>
+    <li><p>把 iPad 設為<b>飛行模式</b>，然後打開 Casio Music Space。</p></li>
+  </ol>
+  <div class="warn"><b>藍牙和 USB 線只可以二選一</b>不要同時用兩種方法連接同一部 iPad。</div>
+
+  <h2>遙控時聲音斷斷續續</h2>
+  <ul class="plain">
+    <li>如果同時用藍牙播放音樂和藍牙遙控，連接可能不穩定。請先關掉藍牙音樂那一邊。</li>
+    <li>試試暫時關掉 iPad 的 Wi-Fi。</li>
+    <li>仍然不行，改用 USB 線連接。</li>
+  </ul>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#more">下一章：其他實用設定 →</a></div>
+</section>
+
+<!-- ============ 10 其他設定 ============ -->
+<section data-route="more">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 10 章</p>
+  <h1>其他實用設定</h1>
+  <p class="lead">這些設定不是必須的，有需要時才看。除特別註明外，關機後都會回復原狀。</p>
+
+  <h2>琴鍵太重或太輕</h2>
+  <p>如果覺得要很用力才夠大聲，可以把琴鍵調「輕」一點。<span class="hold">按住</span> <span class="btn">GRAND PIANO</span>，按下圖其中一個琴鍵，然後鬆手。</p>
+  <div class="kb" data-range="E3-C4" data-pad="G3:輕,Ab3:稍輕,A3:標準,Bb3:稍重,B3:重" data-cap="琴鍵輕重。手指力度較弱，建議選「輕」"></div>
+
+  <h2>音樂廳效果</h2>
+  <p>點一下 <span class="btn">SOUND MODE</span> 可以轉換音效。每點一下換一種：音樂廳迴響、音樂廳加環迴立體聲、沒有迴響。聽着哪一種舒服，就停在哪一種。</p>
+
+  <h2>整部琴調高或調低（移調）</h2>
+  <p>唱歌時覺得太高或太低，可以把整部琴的音高升降，每次半個音。<span class="hold">按住</span> <span class="btn">GRAND PIANO</span>，按下圖的琴鍵。兩個鍵一起按，回復原來的音高。</p>
+  <div class="kb" data-range="C3-B3" data-keys="E3:低,F3:高" data-cap="低 = 降半音，高 = 升半音"></div>
+
+  <h2>二人合奏（老師與學生、祖孫同彈）</h2>
+  <p>把鍵盤分成左右兩半，兩邊音高相同，兩個人可以並排彈同一首曲。<span class="hold">按住</span> <span class="btn">FUNCTION</span>，按一下圖中的琴鍵開啟；再按，直至聽到一下低沉的「關閉」提示聲，便是取消。關機也會取消。</p>
+  <div class="kb" data-keys="C6:合奏" data-cap="二人合奏的開關"></div>
+
+  <h2>不想鋼琴自動關機</h2>
+  <p><span class="hold">按住</span> <span class="btn">FUNCTION</span>，按<b>最左邊的黑鍵</b>。每按一下，自動關機功能開啟或關閉一次。</p>
+  <div class="kb" data-range="A0-A1" data-keys="Bb0:" data-cap="自動關機的開關"></div>
+
+  <h2>鎖住按鈕，防止誤觸</h2>
+  <p>彈琴時衣袖容易碰到輕觸按鈕。<span class="hold">按住</span> <span class="btn">FUNCTION</span>，按<b>最右邊的白鍵</b>一下，按鈕便會鎖上，燈也會熄滅（<span class="btn">FUNCTION</span> 除外）。想解鎖，用同一方法再按，或者關機再開機。</p>
+  <div class="kb" data-keys="C8:鎖" data-cap="按鈕鎖的開關"></div>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#help">下一章：遇到問題怎麼辦 →</a></div>
+</section>
+
+<!-- ============ 10 問題 ============ -->
+<section data-route="help">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 11 章</p>
+  <h1>遇到問題怎麼辦</h1>
+  <div class="tip"><b>先試這一招</b>大部分情況，只要<b>關機，再開機</b>，鋼琴就會回復正常。</div>
+
+  <div class="qa"><h3>按琴鍵沒有聲音</h3>
+    <p>1. 音量旋鈕可能轉得太細，請轉大一點。</p>
+    <p>2. 耳機或轉接頭可能仍插在 PHONES 插孔，請拔出。</p>
+    <p>3. 看看面板的燈有沒有亮。沒有亮即是未開機，或者火牛鬆脫了。</p></div>
+
+  <div class="qa"><h3>點輕觸按鈕沒有反應</h3>
+    <p>1. 請用乾爽的指頭，穩穩地點在發光的字上。手套、指甲、筆尖都不行。</p>
+    <p>2. 如果只有 FUNCTION 亮着，其他燈都熄了，按鈕可能被鎖上。關機再開機便可解鎖。</p>
+    <p>3. 仍然不靈敏：先關機，然後<b>按住最右邊的白鍵</b>，同時按一下電源按鈕。一直按住那個白鍵，直至面板的燈由左至右亮起才放手。這樣可以提高按鈕的靈敏度。</p></div>
+
+  <div class="qa"><h3>面板的燈輪流閃動</h3>
+    <p>這是提醒您電源仍然開着（約 6 分鐘沒有彈奏就會出現）。碰一下按鈕或彈一個音便回復正常。不彈的話，請關機。</p></div>
+
+  <div class="qa"><h3>只剩 FUNCTION 的燈亮着</h3>
+    <p>鋼琴為了省電把其他燈熄了，或者按鈕被鎖上。點一下 FUNCTION，燈會重新亮起；如果沒有，關機再開機。</p></div>
+
+  <div class="qa"><h3>鋼琴自己關機了</h3>
+    <p>大約 4 小時沒有操作，鋼琴會自動關機（用電池時約 6 分鐘）。這是正常的省電功能，再按電源按鈕便可。</p></div>
+
+  <div class="qa"><h3>音高好像不對，或者聲音很奇怪</h3>
+    <p>可能不小心更改了移調或其他設定。關機再開機便會回復正常。</p>
+    <p>如果關機再開機後仍然一樣，請照下面的方法回復原廠設定。</p></div>
+
+  <div class="qa"><h3>踩踏板沒有效果</h3>
+    <p>檢查腳踏的插頭有沒有插在琴背的 DAMPER PEDAL 插孔，並且插到盡頭。</p></div>
+
+  <div class="qa"><h3>用電池時突然很大聲然後關機，或聲音沙啞</h3>
+    <p>電池電力不足。請更換 6 粒新電池，或者改用火牛。</p></div>
+
+  <h2>回復原廠設定（最後一招）</h2>
+  <div class="warn"><b>這會清除您的錄音和所有更改過的設定。</b>建議請家人協助。</div>
+  <ol class="steps">
+    <li><p><span class="hold">按住</span> <span class="btn">FUNCTION</span> 不放。</p></li>
+    <li><p>按下圖的「1」鍵（最左邊的白鍵）。<span class="btn">FUNCTION</span> 的燈開始閃動。如果這時改變主意，鬆開手指便取消。</p></li>
+    <li><p>手仍然按住，再按「2」鍵。</p></li>
+    <li><p>鬆開 <span class="btn">FUNCTION</span>，耐心等候。面板所有燈重新亮起，便已完成。</p></li>
+  </ol>
+  <div class="kb" data-range="A0-A1" data-keys="A0:1,C1:2" data-cap="回復原廠設定：先按 1，再按 2"></div>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a><a class="next" href="#care">下一章：安全與保養 →</a></div>
+</section>
+
+<!-- ============ 11 安全 ============ -->
+<section data-route="care">
+  <a class="back" href="#home">← 返回目錄</a>
+  <p class="chapter-no">第 12 章</p>
+  <h1>安全與保養</h1>
+
+  <h2>電源安全</h2>
+  <ul class="plain">
+    <li>只使用隨琴附送的火牛（型號 AD-A12150LW），不要用其他電器的火牛代替，也不要把這個火牛用在其他電器上。</li>
+    <li>插上或拔出火牛之前，先關掉鋼琴。</li>
+    <li>火牛用久了會微微發熱，這是正常的。不要用報紙、枱布或窗簾蓋住它。</li>
+    <li>火牛和鋼琴都不可以弄濕。不要把水杯、花瓶放在琴上或火牛旁邊。</li>
+    <li>不要用力拉扯或屈摺電線，也不要把電線繞在火牛上。</li>
+    <li><b>行雷閃電</b>，或者<b>長時間不用</b>（例如外遊），請把火牛從牆上插座拔出。</li>
+    <li>搬動鋼琴之前，先拔掉火牛。鋼琴重約 11 公斤，請找人幫忙，不要獨自搬動。</li>
+  </ul>
+
+  <h2>日常保養</h2>
+  <ul class="plain">
+    <li>用柔軟的乾布輕輕抹去灰塵和指紋。不要用酒精、天拿水或清潔噴劑。</li>
+    <li>不要把琴放在陽光直射、近暖爐或潮濕的地方。</li>
+    <li>不要把重物放在琴面或琴鍵上。</li>
+    <li>如果用電池而又長時間不彈，請把電池取出，以免漏液。</li>
+  </ul>
+
+  <h2>鋼琴資料</h2>
+  <ul class="plain">
+    <li>型號：Casio Privia PX-S1100RD（紅色）</li>
+    <li>琴鍵：88 鍵</li>
+    <li>音色：18 種；內置樂曲：60 首</li>
+    <li>尺寸：闊 132.2 × 深 23.2 × 高 10.2 厘米；重量約 11.2 公斤</li>
+    <li>電源：火牛 AD-A12150LW，或 6 粒 AA 鹼性電池</li>
+  </ul>
+
+  <div class="navrow"><a class="back" href="#home">← 返回目錄</a></div>
+</section>
+
+</main>
+<footer>本手冊根據卡西歐官方 PX-S1100 用戶說明書及連接指南的內容簡化編寫，並非卡西歐官方刊物。詳細資料請參閱原廠說明書。</footer>
+
+<script>
+(function(){
+  /* ---------- 琴鍵圖 ---------- */
+  var PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  function midi(n){var m=/^([A-G])([#b]?)(\d)$/.exec(n);return PC[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1);}
+  function isBlack(m){return [1,3,6,8,10].indexOf(m%12)>=0;}
+  var wIdx={},n=0;
+  for(var m=21;m<=108;m++){ if(!isBlack(m)){wIdx[m]=n++;} }
+  for(m=21;m<=108;m++){ if(isBlack(m)) wIdx[m]=wIdx[m-1]; }
+  function parse(s){var o={};(s||'').split(',').forEach(function(p){if(!p)return;var i=p.indexOf(':');var k=i<0?p:p.slice(0,i);o[midi(k)]=i<0?'':p.slice(i+1);});return o;}
+  function where(mm){
+    var w=wIdx[mm]+1;
+    if(!isBlack(mm)){
+      if(w===1)return '最左邊的白鍵';
+      if(w===52)return '最右邊的白鍵';
+      if(mm===60)return '中央 C，即左邊數起第 24 個白鍵';
+      if(w<=16)return '左邊數起第 '+w+' 個白鍵';
+      if(w>=40)return '右邊數起第 '+(53-w)+' 個白鍵';
+      return w>24?'中央 C 右邊第 '+(w-24)+' 個白鍵':'中央 C 左邊第 '+(24-w)+' 個白鍵';
+    }
+    if(w===1)return '最左邊的黑鍵';
+    if(w<=16)return '左邊數起第 '+w+' 個白鍵右邊的黑鍵';
+    if(w>=40)return '右邊數起第 '+(52-w)+' 個白鍵左邊的黑鍵';
+    if(w===24)return '中央 C 右邊的黑鍵';
+    return (w>24?'中央 C 右邊第 '+(w-24):'中央 C 左邊第 '+(24-w))+' 個白鍵右邊的黑鍵';
+  }
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,at,txt){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e;}
+  function render(box){
+    var pad=parse(box.dataset.pad), keys=parse(box.dataset.keys), all={},k;
+    for(k in pad)all[k]=1; for(k in keys)all[k]=1;
+    var lo,hi;
+    if(box.dataset.range){var r=box.dataset.range.split('-');lo=wIdx[midi(r[0])];hi=wIdx[midi(r[1])];}
+    else{var ws=Object.keys(all).map(function(x){return wIdx[x];});var c=Math.round((Math.min.apply(0,ws)+Math.max.apply(0,ws))/2);lo=c-4;hi=c+4;if(lo<0){hi-=lo;lo=0;}if(hi>51){lo-=hi-51;hi=51;}}
+    var W=44,H=170,BW=28,BH=106,cnt=hi-lo+1;
+    box.textContent='';
+    if(box.dataset.cap){var cap=document.createElement('p');cap.className='cap';cap.textContent=box.dataset.cap;box.appendChild(cap);}
+    /* 全鍵盤小圖 */
+    var ov=el('svg',{viewBox:'0 0 520 26','aria-hidden':'true'});
+    ov.appendChild(el('rect',{x:0,y:4,width:520,height:18,fill:'#fff',stroke:'#4a4443','stroke-width':1}));
+    for(var i=1;i<52;i++)ov.appendChild(el('line',{x1:i*10,y1:4,x2:i*10,y2:22,stroke:'#b9b0ae','stroke-width':.6}));
+    for(var mm=21;mm<=108;mm++)if(isBlack(mm))ov.appendChild(el('rect',{x:(wIdx[mm]+1)*10-3,y:4,width:6,height:11,fill:'#1b1818'}));
+    ov.appendChild(el('rect',{x:lo*10,y:1,width:cnt*10,height:24,fill:'rgba(176,18,42,.18)',stroke:'#b0122a','stroke-width':2.5,rx:3}));
+    ov.style.marginBottom='.5rem';
+    box.appendChild(ov);
+    /* 放大圖 */
+    var svg=el('svg',{viewBox:'0 0 '+(cnt*W+4)+' '+(H+4),role:'img'});
+    var desc=[];
+    for(mm=21;mm<=108;mm++){
+      if(isBlack(mm)||wIdx[mm]<lo||wIdx[mm]>hi)continue;
+      var x=2+(wIdx[mm]-lo)*W, on=(mm in keys), lab=on?(keys[mm]||pad[mm]||''):pad[mm];
+      svg.appendChild(el('rect',{x:x,y:2,width:W,height:H,fill:on?'#b0122a':'#fff',stroke:'#1b1818','stroke-width':2,rx:4}));
+      if(lab)svg.appendChild(el('text',{x:x+W/2,y:H-16,'text-anchor':'middle','font-size':lab.length>1?17:24,'font-weight':900,fill:on?'#fff':'#1b1818','font-family':'inherit'},lab));
+      else if(on)svg.appendChild(el('circle',{cx:x+W/2,cy:H-24,r:9,fill:'#fff'}));
+    }
+    for(mm=21;mm<=108;mm++){
+      if(!isBlack(mm)||wIdx[mm]<lo||wIdx[mm]>=hi)continue;
+      x=2+(wIdx[mm]-lo+1)*W-BW/2; on=(mm in keys); lab=on?(keys[mm]||pad[mm]||''):pad[mm];
+      svg.appendChild(el('rect',{x:x,y:2,width:BW,height:BH,fill:on?'#b0122a':'#1b1818',stroke:on?'#fff':'#1b1818','stroke-width':on?3:1,rx:3}));
+      if(lab)svg.appendChild(el('text',{x:x+BW/2,y:BH-12,'text-anchor':'middle','font-size':lab.length>1?14:22,'font-weight':900,fill:'#fff','font-family':'inherit'},lab));
+      else if(on)svg.appendChild(el('circle',{cx:x+BW/2,cy:BH-18,r:7,fill:'#fff'}));
+    }
+    for(k in keys)desc.push((keys[k]?'「'+keys[k]+'」':'紅色琴鍵')+'：'+where(+k));
+    svg.setAttribute('aria-label',(box.dataset.cap||'琴鍵圖')+'。'+desc.join('；'));
+    box.appendChild(svg);
+    var edge=document.createElement('div');edge.className='edge';
+    edge.innerHTML='<span>'+(lo===0?'◀ 鍵盤最左邊':'')+'</span><span>'+(hi===51?'鍵盤最右邊 ▶':'')+'</span>';
+    box.appendChild(edge);
+    if(desc.length){var p=document.createElement('p');p.className='where';p.innerHTML=desc.map(function(d){var i=d.indexOf('：');return '<b>'+d.slice(0,i)+'</b>'+d.slice(i);}).join('<br>');box.appendChild(p);}
+    else{var p2=document.createElement('p');p2.className='where';p2.style.fontWeight='500';p2.textContent='上方小圖的紅框，表示這幾個琴鍵在整個鍵盤上的位置。';box.appendChild(p2);}
+  }
+  document.querySelectorAll('.kb').forEach(render);
+
+  /* ---------- 音色表 ---------- */
+  var tones=[['音樂會大鋼琴（開機預設）','GRAND PIANO CONCERT'],['明亮大鋼琴','GRAND PIANO BRIGHT'],['柔和大鋼琴','GRAND PIANO MELLOW'],['搖滾鋼琴','ROCK PIANO'],['爵士鋼琴','JAZZ PIANO'],['電鋼琴','ELEC. PIANO'],['數碼電鋼琴 1','DIGITAL E.PIANO 1'],['數碼電鋼琴 2','DIGITAL E.PIANO 2'],['六十年代電鋼琴','60\u2019S E.PIANO'],['古鍵琴（大鍵琴）','HARPSICHORD'],['顫音琴（鐵片琴）','VIBRAPHONE'],['弦樂 1','STRINGS 1'],['弦樂 2','STRINGS 2'],['管風琴（教堂風琴）','PIPE ORGAN'],['爵士風琴','JAZZ ORGAN'],['電子風琴 1','ELEC. ORGAN 1'],['電子風琴 2','ELEC. ORGAN 2']];
+  var tl=document.getElementById('tone-list');
+  tones.forEach(function(t,i){var li=document.createElement('li');li.innerHTML='<span class="n">'+(i+1)+'</span><span><b></b><small></small></span>';li.querySelector('b').textContent=t[0];li.querySelector('small').textContent=t[1];tl.appendChild(li);});
+
+  /* ---------- 曲目表 ---------- */
+  var groups=[
+   ['蕭邦',[['夜曲 作品 9 之 2','Nocturne Op.9-2'],['幻想即興曲','Fantaisie-Impromptu Op.66'],['離別曲','Étude Op.10-3'],['黑鍵練習曲','Étude Op.10-5'],['革命練習曲','Étude Op.10-12'],['蝴蝶練習曲','Étude Op.25-9'],['前奏曲 作品 28 之 7','Prélude Op.28-7'],['小狗圓舞曲','Valse Op.64-1'],['圓舞曲 作品 64 之 2','Valse Op.64-2']]],
+   ['舒伯特、孟德爾遜、舒曼',[['舒伯特：樂興之時 第 3 首','Moments Musicaux 3'],['舒伯特：即興曲 作品 90 之 2','Impromptu Op.90-2'],['舒伯特：軍隊進行曲（四手聯彈）','Marche Militaire 1'],['孟德爾遜：春之歌','Frühlingslied'],['舒曼：快樂的農夫','Fröhlicher Landmann'],['舒曼：異國與異鄉人','Von fremden Ländern und Menschen'],['舒曼：夢幻曲','Träumerei']]],
+   ['巴哈及同時期作曲家',[['拉莫：鈴鼓舞曲','Tambourin'],['小步舞曲（巴哈《安娜筆記簿》）','Menuet BWV Anh.114'],['巴哈：創意曲 第 1 首','Inventio 1 BWV 772'],['巴哈：創意曲 第 8 首','Inventio 8 BWV 779'],['巴哈：創意曲 第 13 首','Inventio 13 BWV 784'],['巴哈：C 大調前奏曲','Praeludium 1 BWV 846'],['達坎：布穀鳥','Le Coucou'],['戈塞克：嘉禾舞曲','Gavotte']]],
+   ['小奏鳴曲、莫扎特',[['克萊門蒂：小奏鳴曲 作品 36 之 1','Sonatina Op.36-1 1st Mov.'],['庫勞：小奏鳴曲 作品 20 之 1','Sonatine Op.20-1 1st Mov.'],['莫扎特：C 大調奏鳴曲 K.545','Sonate K.545 1st Mov.'],['莫扎特：土耳其進行曲','Sonate K.331 3rd Mov.'],['莫扎特：迴旋曲 K.485','Rondo K.485']]],
+   ['貝多芬',[['給愛麗絲','Für Elise'],['土耳其進行曲','Marcia alla Turca'],['悲愴奏鳴曲 第一樂章','Sonate Op.13 1st Mov.'],['悲愴奏鳴曲 第二樂章','Sonate Op.13 2nd Mov.'],['悲愴奏鳴曲 第三樂章','Sonate Op.13 3rd Mov.'],['月光奏鳴曲 第一樂章','Sonate Op.27-2 1st Mov.']]],
+   ['浪漫派名曲',[['布拉姆斯：狂想曲 第 2 首','Rhapsodie 2'],['布拉姆斯：圓舞曲 作品 39 之 15（四手聯彈）','Waltz Op.39-15'],['李斯特：愛之夢 第 3 首','Liebesträume 3'],['蘭格：花之歌','Blumenlied'],['巴達捷芙斯卡：少女的祈禱','La Prière d\u2019une Vierge'],['內克：郵遞馬車','Csikos Post'],['德伏扎克：幽默曲','Humoresque Op.101-7'],['葛利格：旋律','Melodie'],['佛瑞：西西里舞曲','Sicilienne Op.78'],['佛瑞：搖籃曲（四手聯彈）','Berceuse [Dolly]']]],
+   ['德布西、薩替及其他',[['德布西：阿拉貝斯克 第 1 首','Arabesque 1'],['德布西：棕髮少女','La Fille aux Cheveux de Lin'],['德布西：巴瑟比舞曲','Passepied'],['薩替：吉諾佩第 第 1 首','Gymnopédie 1'],['薩替：我需要你','Je Te Veux'],['艾爾加：愛的禮讚','Salut d\u2019Amour'],['喬普林：演藝人','The Entertainer'],['喬普林：楓葉拉格','Maple Leaf Rag']]],
+   ['練習曲',[['布格繆勒：阿拉貝斯克','L\u2019arabesque'],['布格繆勒：史泰利亞舞曲','La Styrienne'],['布格繆勒：聖母頌','Ave Maria'],['布格繆勒：歸來','Le retour'],['布格繆勒：貴婦人騎馬','La chevaleresque'],['車爾尼：練習曲 作品 849 第 13 首','Études de Mécanisme Op.849 No.13'],['車爾尼：練習曲 作品 849 第 26 首','Études de Mécanisme Op.849 No.26']]]
+  ];
+  var sl=document.getElementById('song-list'),no=0;
+  groups.forEach(function(g){
+    var h=document.createElement('p');h.className='grp';h.textContent=g[0];sl.appendChild(h);
+    var ul=document.createElement('ul');ul.className='rows';
+    g[1].forEach(function(s){no++;var d=(no<10?'0':'')+no;var li=document.createElement('li');li.innerHTML='<span class="n">'+no+'</span><span><b></b><small></small></span>';li.querySelector('b').textContent=s[0];li.querySelector('small').textContent=s[1]+'　｜　按 '+d[0]+' → '+d[1];ul.appendChild(li);});
+    sl.appendChild(ul);
+  });
+
+  /* ---------- 章節切換 ---------- */
+  var secs=document.querySelectorAll('section[data-route]');
+  function show(){
+    var r=(location.hash||'#home').slice(1),found=false;
+    secs.forEach(function(s){var on=s.dataset.route===r;s.classList.toggle('on',on);if(on)found=true;});
+    if(!found)secs[0].classList.add('on');
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);show();
+
+  /* ---------- 字體大小 ---------- */
+  var btns=document.querySelectorAll('.sizer button');
+  function setSize(v,save){
+    if(v==='m')document.documentElement.removeAttribute('data-size');else document.documentElement.setAttribute('data-size',v);
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.size===v?'true':'false');});
+    if(save)try{localStorage.setItem('pxs1100-size',v);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setSize(b.dataset.size,true);});});
+  try{var sv=localStorage.getItem('pxs1100-size');if(sv==='l'||sv==='xl')setSize(sv,false);}catch(e){}
+})();
+</script>
+</body>
+</html>
