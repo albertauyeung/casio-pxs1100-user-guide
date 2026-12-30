@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#b0122a"/>
+  <text x="32" y="21" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="15" letter-spacing="0.5" fill="#fff">CASIO</text>
+  <rect x="6" y="27" width="52" height="31" rx="4" fill="#1a1616"/>
+  <g fill="#fff">
+    <rect x="9" y="30" width="8.4" height="25" rx="1.5"/>
+    <rect x="18.4" y="30" width="8.4" height="25" rx="1.5"/>
+    <rect x="27.8" y="30" width="8.4" height="25" rx="1.5"/>
+    <rect x="37.2" y="30" width="8.4" height="25" rx="1.5"/>
+    <rect x="46.6" y="30" width="8.4" height="25" rx="1.5"/>
+  </g>
+  <g fill="#1a1616">
+    <rect x="15" y="30" width="5.8" height="15" rx="1"/>
+    <rect x="24.4" y="30" width="5.8" height="15" rx="1"/>
+    <rect x="43.2" y="30" width="5.8" height="15" rx="1"/>
+  </g>
+</svg>
